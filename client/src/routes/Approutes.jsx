@@ -26,6 +26,7 @@ import BusScheduleDetails from "../pages/user/BusScheduleDetails";
 import FareList from "../pages/admin/fares/FareList";
 import CreateFare from "../pages/admin/fares/CreateFare";
 import UpdateFare from "../pages/admin/fares/UpdateFare";
+import { Navigate } from "react-router-dom";
 
 
 const AppRoutes = () => {
@@ -84,9 +85,11 @@ const AppRoutes = () => {
 
             {/* <Route path="/home" element={<ProtectedRoute allowedRole="user"> <Home /> </ProtectedRoute>} /> */}
 
+            <Route path="/" element={<Navigate to="/user" replace />} />
+
             <Route path={"/user"} element={<UserLayout />}>
 
-                <Route path={""} element={<Home />} />
+                <Route index element={<Home />} />
 
                 <Route path={"bus-schedule"} element={<BusSchedule />} />
 
