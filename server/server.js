@@ -14,10 +14,16 @@ const app = express();
 mongodbConnect();
 
 // Global Middlewares
-app.use(cors());
-// Increase payload limit from the default 100kb to 50mb
-app.use(express.json({ limit: "50mb" }));
-app.use(express.urlencoded({ limit: "50mb", extended: true }));
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.CLIENT_URL
+].filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));
+app.use(express.json());
 
 // Routes
 const userRouter = require("./routes/userRoutes");
